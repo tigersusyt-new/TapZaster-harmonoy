@@ -15,10 +15,13 @@ import android.content.Intent;
 import android.view.ViewGroup;
 import android.view.MotionEvent;
 import android.content.pm.PackageManager;
-import java.io.File;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.widget.ArrayAdapter;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Random;
@@ -37,8 +40,10 @@ public class HomeActivity extends Activity {
 	private BigInteger f5 = BI_ZERO;
 	
 	private TextView StatusText;
+	private TextView st;
 	private MediaPlayer e1, e2, e3, e4;
 	private ImageView zasterBtn;
+	private String lds;
 	
 	boolean isSwitching = false;
 	
@@ -162,20 +167,30 @@ public class HomeActivity extends Activity {
 				} catch (Exception e) { e.printStackTrace(); }
 			}
 		}).start();
-		
+		scanMusicFolder();
+		st = (TextView) findViewById(R.id.Playing);
+		st.setSelected(true);
 		Intent musicIntent = new Intent(this, MusicService.class);
 		startService(musicIntent);
 		
 		StatusText = (TextView) findViewById(R.id.Zasters);
 		zasterBtn = (ImageView) findViewById(R.id.zaster);
 		
+		int screenWidth = getResources().getDisplayMetrics().widthPixels;
+		int screenHeight = getResources().getDisplayMetrics().heightPixels;
+		
+		ViewGroup.LayoutParams p = zasterBtn.getLayoutParams();
+		p.width = (int) (screenWidth * 0.65);
+		p.height = (int) (screenHeight * 0.65);
+		zasterBtn.setLayoutParams(p);
+		
 		SaveSys.loadGame(HomeActivity.this, StatusText);
 		applySkinToZaster();
 		zasterBtn.setOnClickListener(new View.OnClickListener() {
 			public void onClick(final View v) {
 				
-				BigInteger basePlusphones = BI_ONE.add(SAVEMEM.phones); 
-				BigInteger gain = basePlusphones.multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked).multiply(SAVEMEM.Romdown);
+				BigInteger basePlusphones = BI_ONE.add(SAVEMEM.phones).multiply(SAVEMEM.Romdown); 
+				BigInteger gain = basePlusphones.multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked);
 				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
 				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 				
@@ -199,7 +214,7 @@ public class HomeActivity extends Activity {
 				i.putExtra("techs", SAVEMEM.Techzasters.toString());
 				i.putExtra("Mods", SAVEMEM.Mods.toString());
 				startActivity(i);
-				playeffec(2); // Play your open sound
+				playeffec(2);
 			}
 		});
 		Button shopBtn = (Button) findViewById(R.id.shop_button);
@@ -242,9 +257,9 @@ public class HomeActivity extends Activity {
 		// f3 = 500 * (SAVEMEM.Mods * 3.5)
 		f3 = SAVEMEM.Mods.multiply(BigInteger.valueOf(35)).divide(BI_TEN).multiply(BigInteger.valueOf(500));
 		
-		f4 = SAVEMEM.Unbricked.multiply(BigInteger.valueOf(267)).divide(BI_TEN).multiply(BigInteger.valueOf(10000));
+		f4 = SAVEMEM.Unbricked.multiply(BigInteger.valueOf(387)).divide(BI_TEN).multiply(BigInteger.valueOf(10000));
 		
-		f5 = SAVEMEM.Romdown.multiply(BigInteger.valueOf(267)).divide(BI_TEN).multiply(BigInteger.valueOf(35000));
+		f5 = SAVEMEM.Romdown.multiply(BigInteger.valueOf(1000)).multiply(BigInteger.valueOf(35000));
 	}
 
 	private void showUpgradePopup() {
@@ -283,10 +298,10 @@ public class HomeActivity extends Activity {
 
 		calcrice();
 		buyBtn.setText("Buy a Phone: " + SAVEMEM.phonesupg + " (Cost: " + formatBigInt(f) + ")");
-		buyBtn2.setText("Hire Techzasters: " + SAVEMEM.Techzasters + " (Cost: " + formatBigInt(f2) + ")");
+		buyBtn2.setText("Hire Techclickers: " + SAVEMEM.Techzasters + " (Cost: " + formatBigInt(f2) + ")");
 		buyBtn3.setText("Mod a Phone: " + SAVEMEM.Mods + " (Cost: " + formatBigInt(f3) + ")");
 		buyBtn4.setText("Unbrick a Phone: " + SAVEMEM.Unbricked + " (Cost: " + formatBigInt(f4) + ")");
-		buyBtn5.setText("Rom Downloader: " + SAVEMEM.Romdown + " (Cost: " + formatBigInt(f5) + ")");
+		buyBtn5.setText("Download a Rom: " + SAVEMEM.Romdown + " (Cost: " + formatBigInt(f5) + ")");
 		
 		buyBtn.setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -310,7 +325,7 @@ public class HomeActivity extends Activity {
 					SAVEMEM.SCORE = SAVEMEM.SCORE.subtract(f2);
 					SAVEMEM.Techzasters = SAVEMEM.Techzasters.add(BI_ONE);
 					calcrice();
-					buyBtn2.setText("Hire Techzasters: " + SAVEMEM.Techzasters + " (Cost: " + formatBigInt(f2) + ")");
+					buyBtn2.setText("Hire Techclickers: " + SAVEMEM.Techzasters + " (Cost: " + formatBigInt(f2) + ")");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
 				}
@@ -363,7 +378,7 @@ public class HomeActivity extends Activity {
 						
 						calcrice();
 						
-						buyBtn5.setText("Rom Downloader: " + SAVEMEM.Romdown + " (Cost: " + formatBigInt(f5) + ")");
+						buyBtn5.setText("Download a Rom: " + SAVEMEM.Romdown + " (Cost: " + formatBigInt(f5) + ")");
 						StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 						playeffec(4);
 					} else {
@@ -376,6 +391,10 @@ public class HomeActivity extends Activity {
 			@Override
 			public void onClick(View v) {
 				playeffec(1);
+				android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
+				int lastSlot = prefs.getInt("lastslot", 1);
+					
+				SaveSys.saveGame(HomeActivity.this, lastSlot);
 				dialog.dismiss();
 			}
 		});
@@ -400,11 +419,6 @@ public class HomeActivity extends Activity {
 					btnSD.setText("SD Card OWNED");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
-					
-					android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-					int lastSlot = prefs.getInt("lastslot", 1);
-					
-					SaveSys.saveGame(HomeActivity.this, lastSlot);
 				}
 			}
 		});
@@ -418,10 +432,6 @@ public class HomeActivity extends Activity {
 					btnTWRP.setText("TWRP OWNED");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
-					android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-					int lastSlot = prefs.getInt("lastslot", 1);
-					
-					SaveSys.saveGame(HomeActivity.this, lastSlot);
 				}
 			}
 		});
@@ -434,11 +444,6 @@ public class HomeActivity extends Activity {
 					btnROMs.setText("3000 ROMs OWNED");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
-					
-					android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-					int lastSlot = prefs.getInt("lastslot", 1);
-					
-					SaveSys.saveGame(HomeActivity.this, lastSlot);
 				}
 			}
 		});
@@ -451,10 +456,6 @@ public class HomeActivity extends Activity {
 					btnFasInt.setText("Fast Internet OWNED");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
-					android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-					int lastSlot = prefs.getInt("lastslot", 1);
-					
-					SaveSys.saveGame(HomeActivity.this, lastSlot);
 				}
 			}
 		});
@@ -467,11 +468,6 @@ public class HomeActivity extends Activity {
 					btnPhonePar.setText("Phone Parts OWNED");
 					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 					playeffec(4);
-					
-					android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-					int lastSlot = prefs.getInt("lastslot", 1);
-					
-					SaveSys.saveGame(HomeActivity.this, lastSlot);
 				}
 			}
 		});
@@ -484,18 +480,6 @@ public class HomeActivity extends Activity {
 				showFileSelectionDialog();
 			}
 		});
-		
-		final Button btncode = (Button) dialogView.findViewById(R.id.btn_evilcodes);
-
-		btncode.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				isSwitching = true;
-				Intent i = new Intent(HomeActivity.this, CodeActivity.class);
-				startActivity(i);
-				playeffec(2);
-			}
-		});
 		dialog.show();
 	}
 	private Handler autoClickHandler = new Handler();
@@ -503,11 +487,17 @@ public class HomeActivity extends Activity {
     private Runnable autoClickTask = new Runnable() {
         public void run() {
             if (SAVEMEM.Techzasters.compareTo(BI_ONE) > 0) {
-                BigInteger gain = SAVEMEM.Techzasters.subtract(BI_ONE).multiply(BI_FIVE).multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked).multiply(SAVEMEM.Romdown);
+                BigInteger gain = SAVEMEM.Techzasters.subtract(BI_ONE).multiply(BI_FIVE).multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked).multiply(SAVEMEM.Romdown).multiply(BI_FIVE).multiply(BI_FIVE);
 				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
 				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
             }
-            autoClickHandler.postDelayed(this, 750);
+			String cs = SAVEMEM.MusicItems.get(SAVEMEM.NowPlaying);
+			if (!cs.equals(lds)){
+				st.setText(cs);
+				st.setSelected(true);
+				autoClickHandler.postDelayed(this, 750);
+				lds = cs;
+			}
         }
     };
 	private Handler saveHandler = new Handler();
@@ -527,17 +517,36 @@ public class HomeActivity extends Activity {
 	}
 	private void applySkinToZaster() {
 		boolean skinApplied = false;
-
-		if (SAVEMEM.SkinPath != null && !SAVEMEM.SkinPath.isEmpty()) {
-			File imgFile = new File(SAVEMEM.SkinPath);
-			
-			if (imgFile.exists()) {
-				Bitmap myBitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
-				if (zasterBtn != null && myBitmap != null) {
-					zasterBtn.setImageBitmap(myBitmap);
-					skinApplied = true;
+		try {
+			if (SAVEMEM.SkinPath != null && !SAVEMEM.SkinPath.isEmpty()) {
+				if (SAVEMEM.SkinPath.startsWith("asset:")) {
+					String cleanPath = SAVEMEM.SkinPath.replace("asset:", "");
+					android.content.res.AssetFileDescriptor afd = getAssets().openFd(cleanPath);
+					FileInputStream fis = afd.createInputStream();
+					
+					
+					Bitmap Bitmap = BitmapFactory.decodeStream(fis);
+					if (zasterBtn != null && Bitmap != null) {
+						zasterBtn.setImageBitmap(Bitmap);
+						skinApplied = true;
+					}
+					
+					fis.close();
+					afd.close();
+				} else {
+					File imgFile = new File(SAVEMEM.SkinPath);
+				
+					if (imgFile.exists()) {
+						Bitmap Bitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
+						if (zasterBtn != null && Bitmap != null) {
+							zasterBtn.setImageBitmap(Bitmap);
+							skinApplied = true;
+						}
+					}
 				}
 			}
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 
 		// Fallback: If skin wasn't applied (path invalid or file missing)
@@ -545,7 +554,35 @@ public class HomeActivity extends Activity {
 			zasterBtn.setImageResource(R.drawable.techzasteri);
 		}
 	}
+	private void scanMusicFolder() {
+		SAVEMEM.MusicItems.clear();
 
+		SAVEMEM.MusicItems.add("Too slow Y0Y0lox mix by Y0Y0lox");
+		SAVEMEM.MusicItems.add("music2 by VukiDev");
+		SAVEMEM.MusicItems.add("music3 by VukiDev");
+		//SAVEMEM.MusicItems.add("music4.mp3");
+		SAVEMEM.MusicItems.add("Tapping Zaster by Y0Y0lox");
+		SAVEMEM.MusicItems.add("music6 by VukiDev");
+		SAVEMEM.MusicItems.add("Dih Song by Besmirch Adulation");
+		String path = "/storage/emulated/0/VukiDev/Tapzaster/CMusic/";
+		java.io.File directory = new java.io.File(path);
+		
+		// Create the folder if it doesn't exist yet
+		if (!directory.exists()) {
+			directory.mkdirs();
+		}
+
+		java.io.File[] files = directory.listFiles();
+
+		if (files != null) {
+			for (java.io.File file : files) {
+				String name = file.getName();
+				if (name.endsWith(".mp3") || name.endsWith(".wav")) {
+					SAVEMEM.MusicItems.add(name);
+				}
+			}
+		}
+	}
 	private void showFileSelectionDialog() {
 		final String path = "/storage/emulated/0/VukiDev/Tapzaster/CZaster";
 		File directory = new File(path);
@@ -558,6 +595,8 @@ public class HomeActivity extends Activity {
 		final String[] displayNames = new String[fileCount + 1];
 		
 		displayNames[0] = "Default (Techzaster)";
+		displayNames[1] = "EvilZatar";
+		displayNames[2] = "PinkZaster";
 
 		if (files != null) {
 			for (int i = 0; i < files.length; i++) {
@@ -571,7 +610,11 @@ public class HomeActivity extends Activity {
 			@Override
 			public void onClick(android.content.DialogInterface dialog, int which) {
 				if (which == 0) {
-					SAVEMEM.SkinPath = ""; 
+					SAVEMEM.SkinPath = "";
+				} else if (which == 1) {
+					SAVEMEM.SkinPath = "asset:techzasterevil";
+				} else if (which == 2) {
+					SAVEMEM.SkinPath = "asset:techzasterpink";
 				} else {
 					SAVEMEM.SkinPath = path + "/" + displayNames[which];
 				}

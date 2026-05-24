@@ -40,7 +40,7 @@
                         android:id="@+id/buy_upgrade_2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Hire Techzasters" />
+                        android:text="Hire Techclickers" />
 
                     <Button 
                         android:id="@+id/buy_upgrade_3"
@@ -113,11 +113,6 @@
 						android:layout_width="match_parent"
 						android:layout_height="wrap_content"
 						android:text="Select Custom Asset (CZaster)" />
-					<Button
-						android:id="@+id/btn_evilcodes"
-						android:layout_width="match_parent"
-						android:layout_height="wrap_content"
-						android:text="Input Codes" />
                 </LinearLayout>
             </ScrollView>
         </FrameLayout>

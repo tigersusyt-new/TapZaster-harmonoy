@@ -24,7 +24,7 @@ import java.util.HashSet;
 
 public class MusicActivity extends Activity {
 
-	private List<String> MusicList = new ArrayList<>();
+	
 	private ArrayAdapter<String> adapter;
 	
     @Override
@@ -32,18 +32,15 @@ public class MusicActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_music);
 		android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-
+		
 		Set<String> set = prefs.getStringSet("ZasterSet", new HashSet<String>());
-
-		MusicList = new ArrayList<>(set);
-		
-		
+			
 		ListView listView = (ListView) findViewById(R.id.Music_List);
 
 		adapter = new ArrayAdapter<>(
 			this, 
 			android.R.layout.simple_list_item_1, 
-			MusicList
+			SAVEMEM.MusicItems
 		);
 		listView.setAdapter(adapter);
 		
@@ -56,6 +53,11 @@ public class MusicActivity extends Activity {
             }
         });
 		final Button MuteMBtn = (Button) findViewById(R.id.btn_MuteM);
+		if (SAVEMEM.MuteMjusic == 1) {
+			MuteMBtn.setText("Mute Music: Yes");
+		} else {
+			MuteMBtn.setText("Mute Music: No");
+		}
         MuteMBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
 				if (SAVEMEM.MuteMjusic == 1) {
@@ -64,11 +66,9 @@ public class MusicActivity extends Activity {
 					SAVEMEM.MuteMjusic = 1;
 				}
 				if (SAVEMEM.MuteMjusic == 1) {
-					MuteMBtn.setText("Music: OFF");
-					MuteMBtn.setBackgroundColor(0xffff0000);
+					MuteMBtn.setText("Mute Music: Yes");
 				} else {
-					MuteMBtn.setText("Music: ON");
-					MuteMBtn.setBackgroundColor(0xff00ff00);
+					MuteMBtn.setText("Mute Music: No");
 				}
 				save();
             }
@@ -110,15 +110,15 @@ public class MusicActivity extends Activity {
 	}
 	
 	private void scanMusicFolder() {
-		MusicList.clear();
+		SAVEMEM.MusicItems.clear();
 
-		MusicList.add("Too slow Y0Y0lox mix by Y0Y0lox");
-		MusicList.add("music2.mp3");
-		MusicList.add("music3.mp3");
-		MusicList.add("music4.mp3");
-		MusicList.add("Tapping Zaster by Y0Y0lox");
-		MusicList.add("music6.mp3");
-		MusicList.add("Dih Song by Besmirch Adulation (matt n' yoyo)");
+		SAVEMEM.MusicItems.add("Too slow Y0Y0lox mix by Y0Y0lox");
+		SAVEMEM.MusicItems.add("music2 by VukiDev");
+		SAVEMEM.MusicItems.add("music3 by VukiDev");
+		//SAVEMEM.MusicItems.add("music4.mp3");
+		SAVEMEM.MusicItems.add("Tapping Zaster by Y0Y0lox");
+		SAVEMEM.MusicItems.add("music6 by VukiDev");
+		SAVEMEM.MusicItems.add("Dih Song by Besmirch Adulation");
 		String path = "/storage/emulated/0/VukiDev/Tapzaster/CMusic/";
 		java.io.File directory = new java.io.File(path);
 		
@@ -133,7 +133,7 @@ public class MusicActivity extends Activity {
 			for (java.io.File file : files) {
 				String name = file.getName();
 				if (name.endsWith(".mp3") || name.endsWith(".wav")) {
-					MusicList.add(name);
+					SAVEMEM.MusicItems.add(name);
 				}
 			}
 		}

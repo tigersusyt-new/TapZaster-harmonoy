@@ -58,7 +58,9 @@ public class MusicService extends Service {
 			}
 
 			mp = new MediaPlayer();
-			String songPath = playlist.get(random.nextInt(playlist.size()));
+			int rnd = random.nextInt(playlist.size());
+			SAVEMEM.NowPlaying = rnd;
+			String songPath = playlist.get(rnd);
 
 			if (songPath.startsWith("asset:")) {
 				String cleanPath = songPath.replace("asset:", "");
@@ -86,7 +88,7 @@ public class MusicService extends Service {
 		playlist.add("asset:music/music1.mp3");
 		playlist.add("asset:music/music2.mp3");
 		playlist.add("asset:music/music3.mp3");
-		playlist.add("asset:music/music4.mp3");
+		//playlist.add("asset:music/music4.mp3");
 		playlist.add("asset:music/music5.mp3");
 		playlist.add("asset:music/music6.mp3");
 		playlist.add("asset:music/music7.mp3");

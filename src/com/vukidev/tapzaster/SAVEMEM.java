@@ -13,6 +13,10 @@ import android.media.MediaPlayer;
 import android.content.res.AssetFileDescriptor;
 import android.content.Intent;
 
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Random;
@@ -47,4 +51,7 @@ public class SAVEMEM {
 	public static BigInteger costROMs = new BigInteger("125500");
 	public static BigInteger costFasInt = new BigInteger("2255000");
 	public static BigInteger costPhonePar = new BigInteger("3556410");
+	
+	public static ArrayList<String> MusicItems = new ArrayList<>();
+	public static int NowPlaying = 0;
 }

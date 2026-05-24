@@ -35,7 +35,7 @@
 			<Button android:id="@+id/btn_MuteM" 
                     android:layout_width="match_parent" 
                     android:layout_height="60dp" 
-                    android:text="Mute Music: Off" />
+                    android:text="Mute Music: No" />
 					
 			<Button android:id="@+id/btn_loadmm" 
                     android:layout_width="match_parent" 
