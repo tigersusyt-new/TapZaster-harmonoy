@@ -40,17 +40,15 @@
             <Button android:id="@+id/btn_save2" 
                     android:layout_width="match_parent" 
                     android:layout_height="60dp" 
-                    android:text="Saves: Slot 2" />
-			
-			<Button android:id="@+id/btn_Restall" 
-                    android:layout_width="match_parent" 
-                    android:layout_height="60dp" 
-                    android:text="DELETE ALL GAME DATA (do not click unless if you know what you are doing)" />
-					
+                    android:text="Saves: Slot 2" />		
 			<Button android:id="@+id/btn_Music" 
                     android:layout_width="match_parent" 
                     android:layout_height="60dp" 
                     android:text="Change Music" />
+			<Button android:id="@+id/btn_Restall" 
+                    android:layout_width="match_parent" 
+                    android:layout_height="60dp" 
+                    android:text="DELETE ALL GAME DATA (do not click unless if you know what you are doing)" />
             </LinearLayout>
     </ScrollView>
 

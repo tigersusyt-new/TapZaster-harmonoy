@@ -124,6 +124,14 @@
 				android:id="@+id/options_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
+				android:text="Techzaster (YT @Techzaster)"
+				android:textSize="10sp"
+				android:gravity="center"
+				android:padding="8dp"/>
+			<TextView
+				android:id="@+id/options_title"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
 				android:text="Lilly (DISK @tigersusyt, neocities https://tigersusyt.neocities.org/)"
 				android:textSize="10sp"
 				android:gravity="center"
@@ -180,7 +188,7 @@
 				android:id="@+id/options_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:text="cat (DISCOR @lazy.ass.cat, Twitch https://www.twitch.tv/cat123000)"
+				android:text="cat (DISCOR @lazy.ass.cat, YT https://www.youtube.com/@Cat12302)"
 				android:textSize="10sp"
 				android:gravity="center"
 				android:padding="8dp"/>
@@ -222,7 +230,7 @@
 				android:id="@+id/options_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:text="###Team (my online friend group)"
+				android:text="My Friends"
 				android:textSize="10sp"
 				android:gravity="center"
 				android:padding="8dp"/>
@@ -238,7 +246,7 @@
 				android:id="@+id/options_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
-				android:text="and you for playing my game"
+				android:text="and you for playing my game ;3"
 				android:textSize="10sp"
 				android:gravity="center"
 				android:padding="8dp"/>

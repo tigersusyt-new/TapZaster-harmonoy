@@ -32,6 +32,7 @@ public class HomeActivity extends Activity {
 	private final BigInteger BI_ONE = BigInteger.valueOf(1);
 	private final BigInteger BI_FIVE = BigInteger.valueOf(5);
 	private final BigInteger BI_TEN = BigInteger.valueOf(10);
+	private static Boolean running = true;
 
 	private BigInteger f = BI_ZERO;
 	private BigInteger f2 = BI_ZERO;
@@ -47,27 +48,34 @@ public class HomeActivity extends Activity {
 	
 	boolean isSwitching = false;
 	
-	private String formatBigInt(BigInteger value) {
+	private static String formatBigInt(BigInteger value) { // this formats the "BigInteger" from looking like random numbers to just : 2.2B
 		String s = value.toString();
 		int len = s.length();
 
 		if (len <= 3) {
 			return s; // 0 to 999
 		} else if (len <= 6) {
-			// Thousands (K)
 			return s.substring(0, len - 3) + "." + s.substring(len - 3, len - 2) + "K";
 		} else if (len <= 9) {
-			// Millions (M)
 			return s.substring(0, len - 6) + "." + s.substring(len - 6, len - 5) + "M";
 		} else if (len <= 12) {
-			// Billions (B)
 			return s.substring(0, len - 9) + "." + s.substring(len - 9, len - 8) + "B";
 		} else if (len <= 15) {
-			// Trillions (T)
 			return s.substring(0, len - 12) + "." + s.substring(len - 12, len - 11) + "T";
+		} else if (len <= 18) {
+			return s.substring(0, len - 15) + "." + s.substring(len - 15, len - 14) + "Qa";
+		} else if (len <= 21) {
+			return s.substring(0, len - 18) + "." + s.substring(len - 18, len - 17) + "Qi";
+		} else if (len <= 24) {
+			return s.substring(0, len - 21) + "." + s.substring(len - 21, len - 20) + "Sx";
+		} else if (len <= 27) {
+			return s.substring(0, len - 24) + "." + s.substring(len - 24, len - 23) + "Sp";
+		} else if (len <= 30) {
+			return s.substring(0, len - 27) + "." + s.substring(len - 27, len - 26) + "Oc";
+		} else if (len <= 33) {
+			return s.substring(0, len - 30) + "." + s.substring(len - 30, len - 29) + "No";
 		} else {
-			// Quadrillion and beyond (QA)
-			return s.substring(0, len - 15) + "QA";
+			return s.substring(0, len - 33) + "." + s.substring(len - 33, len - 32) + "Dc";
 		}
 	}
 	private void playeffec(int sfx) {
@@ -232,6 +240,7 @@ public class HomeActivity extends Activity {
 		SaveSys.loadGame(HomeActivity.this, StatusText);
 		applySkinToZaster();
 		sendMusicAction("RESUME");
+		st.setSelected(true);
 		autoClickHandler.postDelayed(autoClickTask, 750);
 		autoClickHandler.postDelayed(saveTask, 5000);
 	}
@@ -486,17 +495,20 @@ public class HomeActivity extends Activity {
     
     private Runnable autoClickTask = new Runnable() {
         public void run() {
-            if (SAVEMEM.Techzasters.compareTo(BI_ONE) > 0) {
-                BigInteger gain = SAVEMEM.Techzasters.subtract(BI_ONE).multiply(BI_FIVE).multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked).multiply(SAVEMEM.Romdown).multiply(BI_FIVE).multiply(BI_FIVE);
-				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
-				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
-            }
-			String cs = SAVEMEM.MusicItems.get(SAVEMEM.NowPlaying);
-			if (!cs.equals(lds)){
-				st.setText(cs);
+			if (running) {
+				if (SAVEMEM.Techzasters.compareTo(BI_ONE) > 0) {
+					BigInteger gain = SAVEMEM.Techzasters.subtract(BI_ONE).multiply(BI_FIVE).multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked).multiply(SAVEMEM.Romdown);
+					SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
+					StatusText.setText(formatBigInt(SAVEMEM.SCORE));
+				}
+				String cs = SAVEMEM.MusicItems.get(SAVEMEM.NowPlaying);
 				st.setSelected(true);
+				if (!cs.equals(lds)){
+					st.setText(cs);
+					st.setSelected(true);
+					lds = cs;
+				}
 				autoClickHandler.postDelayed(this, 750);
-				lds = cs;
 			}
         }
     };
@@ -504,10 +516,12 @@ public class HomeActivity extends Activity {
     
     private Runnable saveTask = new Runnable() {
         public void run() {
-			android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
-			int lastSlot = prefs.getInt("lastslot", 1);
-            SaveSys.saveGame(HomeActivity.this, lastSlot);
-            saveHandler.postDelayed(this, 5000);
+			if (running) {
+				android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
+				int lastSlot = prefs.getInt("lastslot", 1);
+				SaveSys.saveGame(HomeActivity.this, lastSlot);
+				saveHandler.postDelayed(this, 5000);
+			}
         }
     };
 	private void sendMusicAction(String action) {
@@ -519,33 +533,17 @@ public class HomeActivity extends Activity {
 		boolean skinApplied = false;
 		try {
 			if (SAVEMEM.SkinPath != null && !SAVEMEM.SkinPath.isEmpty()) {
-				if (SAVEMEM.SkinPath.startsWith("asset:")) {
-					String cleanPath = SAVEMEM.SkinPath.replace("asset:", "");
-					android.content.res.AssetFileDescriptor afd = getAssets().openFd(cleanPath);
-					FileInputStream fis = afd.createInputStream();
-					
-					
-					Bitmap Bitmap = BitmapFactory.decodeStream(fis);
+				File imgFile = new File(SAVEMEM.SkinPath);
+				
+				if (imgFile.exists()) {
+					Bitmap Bitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
 					if (zasterBtn != null && Bitmap != null) {
 						zasterBtn.setImageBitmap(Bitmap);
 						skinApplied = true;
 					}
-					
-					fis.close();
-					afd.close();
-				} else {
-					File imgFile = new File(SAVEMEM.SkinPath);
-				
-					if (imgFile.exists()) {
-						Bitmap Bitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
-						if (zasterBtn != null && Bitmap != null) {
-							zasterBtn.setImageBitmap(Bitmap);
-							skinApplied = true;
-						}
-					}
 				}
 			}
-		} catch (IOException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
@@ -595,8 +593,6 @@ public class HomeActivity extends Activity {
 		final String[] displayNames = new String[fileCount + 1];
 		
 		displayNames[0] = "Default (Techzaster)";
-		displayNames[1] = "EvilZatar";
-		displayNames[2] = "PinkZaster";
 
 		if (files != null) {
 			for (int i = 0; i < files.length; i++) {
@@ -611,10 +607,6 @@ public class HomeActivity extends Activity {
 			public void onClick(android.content.DialogInterface dialog, int which) {
 				if (which == 0) {
 					SAVEMEM.SkinPath = "";
-				} else if (which == 1) {
-					SAVEMEM.SkinPath = "asset:techzasterevil";
-				} else if (which == 2) {
-					SAVEMEM.SkinPath = "asset:techzasterpink";
 				} else {
 					SAVEMEM.SkinPath = path + "/" + displayNames[which];
 				}
@@ -628,5 +620,33 @@ public class HomeActivity extends Activity {
 			}
 		});
 		builder.show();
+	}
+	
+	// fix crashing for -1 reasons
+	@Override
+	protected void onDestroy() {
+		android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
+		int lastSlot = prefs.getInt("lastslot", 1);
+		SaveSys.saveGame(HomeActivity.this, lastSlot);
+		running = false;
+		
+		saveHandler.removeCallbacksAndMessages(null);
+		autoClickHandler.removeCallbacksAndMessages(null);
+		
+		sendMusicAction("DIE");
+		e1.stop();
+		e1.release();
+		e1 = null;
+		e2.stop();
+		e2.release();
+		e2 = null;
+		e3.stop();
+		e3.release();
+		e3 = null;
+		e4.stop();
+		e4.release();
+		e4 = null;
+		
+		super.onDestroy();
 	}
 }
