@@ -63,16 +63,11 @@ compile_java:
 		gen/com/vukidev/tapzaster/R.java \
 		@java_files.txt \
 		-Xlint:-options
-		
-dex_and_packagenew:
-	$(AAPT) package -f -M newandroid/AndroidManifest.xml -S res -A assets -I $(PLATFORM_JAR) -F bin\app-unsigned.apk
-	cmd.exe /c "$(DXEVIL) --dex --output=bin\\classes.dex obj\\"
-	cd $(BIN_DIR) && jar -uf app-unsigned.apk classes.dex
 #cmd.exe /c "$(DXEVIL) --dex --output=bin\\classes.dex obj\\ $(LIBS_DIR)\\*.jar"
 #cp $(BIN_DIR)/resources.apk $(BIN_DIR)/app-unsigned.apk
 dex_and_package:
 	$(AAPT) package -f -M AndroidManifest.xml -S res -A assets -I $(PLATFORM_JAR) -F bin\app-unsigned.apk
-	cmd.exe /c "$(DXEVIL) --dex --output=bin\\classes.dex obj\\"
+	$(DXEVIL) --dex --output=bin\\classes.dex obj\\
 	cd $(BIN_DIR) && jar -uf app-unsigned.apk classes.dex
 	
 sign:
@@ -81,13 +76,8 @@ sign:
 	cp "bin/app-unsigned.apk" "bin/app-signed.apk"
 	
 alignnew:
-	#due to usage of 1.8.0 java. I dont have zipalign for usage sorr not sorr /shrug.
 	cp bin/app-signed.apk app.apk
 	#FINISHED
-	
-	# app.L.apk this version of the app runs on android 1.0 to 14
-	# app.apk runs on android 10 - 16 (latest when this text was added 31/03/2026 (happy 1st april of 2026))
-	# due to me figuring out how to android now its 1 file aka app.apk (added 23/4/2026)
 
 generatekey:
 	keytool -genkey -v -keystore k.keystore -alias nameofalias -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=VukiDev,O=VukiDev,C=US"

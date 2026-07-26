@@ -26,20 +26,27 @@ public class SaveSys {
 		if (len <= 3) {
 			return s; // 0 to 999
 		} else if (len <= 6) {
-			// Thousands (K)
 			return s.substring(0, len - 3) + "." + s.substring(len - 3, len - 2) + "K";
 		} else if (len <= 9) {
-			// Millions (M)
 			return s.substring(0, len - 6) + "." + s.substring(len - 6, len - 5) + "M";
 		} else if (len <= 12) {
-			// Billions (B)
 			return s.substring(0, len - 9) + "." + s.substring(len - 9, len - 8) + "B";
 		} else if (len <= 15) {
-			// Trillions (T)
 			return s.substring(0, len - 12) + "." + s.substring(len - 12, len - 11) + "T";
+		} else if (len <= 18) {
+			return s.substring(0, len - 15) + "." + s.substring(len - 15, len - 14) + "Qa";
+		} else if (len <= 21) {
+			return s.substring(0, len - 18) + "." + s.substring(len - 18, len - 17) + "Qi";
+		} else if (len <= 24) {
+			return s.substring(0, len - 21) + "." + s.substring(len - 21, len - 20) + "Sx";
+		} else if (len <= 27) {
+			return s.substring(0, len - 24) + "." + s.substring(len - 24, len - 23) + "Sp";
+		} else if (len <= 30) {
+			return s.substring(0, len - 27) + "." + s.substring(len - 27, len - 26) + "Oc";
+		} else if (len <= 33) {
+			return s.substring(0, len - 30) + "." + s.substring(len - 30, len - 29) + "No";
 		} else {
-			// Quadrillion and beyond (QA)
-			return s.substring(0, len - 15) + "QA";
+			return s.substring(0, len - 33) + "." + s.substring(len - 33, len - 32) + "Dc";
 		}
 	}
 	public static void saveGame(Activity activity, int slot) {

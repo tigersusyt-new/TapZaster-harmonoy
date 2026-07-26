@@ -31,7 +31,19 @@ public class MusicService extends Service {
 
         String action = intent.getAction();
         if (action != null) {
-			if (action.equals("RELOAD_PLAYLIST")) {
+			if (action.equals("DIE")) {
+				if (mp != null) {
+					try {
+						if (mp != null && mp.isPlaying()) mp.stop();
+						mp.reset();
+						mp.release();
+					} catch (Exception e) {
+						e.printStackTrace();
+					} finally {
+						mp = null;
+					}
+				};
+			} else if (action.equals("RELOAD_PLAYLIST")) {
 				loadAllMusic();
 				playNext();
 			} else if (action.equals("PAUSE")) {
