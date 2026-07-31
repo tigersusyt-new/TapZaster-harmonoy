@@ -18,6 +18,9 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.widget.ArrayAdapter;
+import android.media.SoundPool;
+import android.media.AudioManager;
+import android.content.res.Configuration;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -25,6 +28,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Random;
+import java.lang.Runtime;
 
 public class HomeActivity extends Activity {
 	
@@ -42,9 +46,13 @@ public class HomeActivity extends Activity {
 	
 	private TextView StatusText;
 	private TextView st;
-	private MediaPlayer e1, e2, e3, e4;
+	private SoundPool Sounds;
+	private int e1, e2, e3, e4;
 	private ImageView zasterBtn;
 	private String lds;
+	private Runtime runtime;	
+	private long totalyMemory;
+	public TextView memd;
 	
 	boolean isSwitching = false;
 	
@@ -79,19 +87,10 @@ public class HomeActivity extends Activity {
 		}
 	}
 	private void playeffec(int sfx) {
-		MediaPlayer player = null;
-		if (sfx == 1) player = e1;
-		else if (sfx == 2) player = e2;
-		else if (sfx == 3) player = e3;
-		else if (sfx == 4) player = e4;
-
-		if (player != null) {
-			if (player.isPlaying()) {
-				player.pause();
-				player.seekTo(0);
-			}
-			player.start();
-		}
+		if (sfx == 1) Sounds.play(e1,1.0f, 1.0f,1,0,1.0f);
+		else if (sfx == 2)Sounds.play(e2,1.0f, 1.0f,1,0,1.0f);
+		else if (sfx == 3) Sounds.play(e3,1.0f, 1.0f,1,0,1.0f);
+		else if (sfx == 4) Sounds.play(e4,1.0f, 1.0f,1,0,1.0f);
 	}
 	private void showFloatingText(float x, float y, String displayValue) {
 		final TextView floatText = new TextView(this);
@@ -127,8 +126,13 @@ public class HomeActivity extends Activity {
 	@Override
 	public void onCreate(Bundle SavedInstanceState) {
 		super.onCreate(SavedInstanceState);
+		//int o = getResources().getConfiguration().orientation;
+		//if (o == Configuration.ORIENTATION_LANDSCAPE) {
+		//	setContentView(R.layout.activity_home_landscape);
+		//}
 		setContentView(R.layout.activity_home);
 		
+		runtime = Runtime.getRuntime();	
 		if (android.os.Build.VERSION.SDK_INT >= 23) {
 			try {
 				int hasPermission = checkCallingOrSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE");
@@ -146,35 +150,16 @@ public class HomeActivity extends Activity {
 		}
 		
 		calcrice();
-
-		e1 = new MediaPlayer();
-		e2 = new MediaPlayer();
-		e3 = new MediaPlayer();
-		e4 = new MediaPlayer();
-
-		new Thread(new Runnable() {
-			public void run() {
-				try {
-					AssetFileDescriptor afd;
-					
-					afd = getAssets().openFd("exit.mp3");
-					e1.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-					e1.prepare(); afd.close();
-					
-					afd = getAssets().openFd("open.mp3");
-					e2.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-					e2.prepare(); afd.close();
-					
-					afd = getAssets().openFd("click.mp3");
-					e3.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-					e3.prepare(); afd.close();
-					
-					afd = getAssets().openFd("upgrade.mp3");
-					e4.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-					e4.prepare(); afd.close();
-				} catch (Exception e) { e.printStackTrace(); }
-			}
-		}).start();
+		
+		// sounds
+		Sounds = new SoundPool(4, AudioManager.STREAM_MUSIC, 0);
+		e1 = Sounds.load(this, R.raw.exit,1);
+		e2 = Sounds.load(this, R.raw.open,1);
+		e3 = Sounds.load(this, R.raw.click,1);
+		e4 = Sounds.load(this, R.raw.upgrade,1);
+		
+		memd = (TextView) findViewById(R.id.Memory);
+		
 		scanMusicFolder();
 		st = (TextView) findViewById(R.id.Playing);
 		st.setSelected(true);
@@ -233,6 +218,77 @@ public class HomeActivity extends Activity {
 			}
 		});
 		saveHandler.postDelayed(saveTask, 5000);
+		autoClickHandler.postDelayed(autoClickTask, 750);
+	}
+	@Override
+	public void onConfigurationChanged(Configuration newConfig) {
+		super.onConfigurationChanged(newConfig);
+		
+		if(newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+			setContentView(R.layout.activity_home);
+		} else if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) {
+			setContentView(R.layout.activity_home);
+		}
+		
+		memd = (TextView) findViewById(R.id.Memory);
+		
+		scanMusicFolder();
+		st = (TextView) findViewById(R.id.Playing);
+		String cs = SAVEMEM.MusicItems.get(SAVEMEM.NowPlaying);
+		st.setText(cs);
+		st.setSelected(true);
+		lds = cs;
+		StatusText = (TextView) findViewById(R.id.Zasters);
+		zasterBtn = (ImageView) findViewById(R.id.zaster);
+		
+		int screenWidth = getResources().getDisplayMetrics().widthPixels;
+		int screenHeight = getResources().getDisplayMetrics().heightPixels;
+		
+		ViewGroup.LayoutParams p = zasterBtn.getLayoutParams();
+		p.width = (int) (screenWidth * 0.65);
+		p.height = (int) (screenHeight * 0.65);
+		zasterBtn.setLayoutParams(p);
+		
+		SaveSys.loadGame(HomeActivity.this, StatusText);
+		applySkinToZaster();
+		zasterBtn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(final View v) {
+				
+				BigInteger basePlusphones = BI_ONE.add(SAVEMEM.phones).multiply(SAVEMEM.Romdown); 
+				BigInteger gain = basePlusphones.multiply(SAVEMEM.Mods).add(SAVEMEM.Unbricked);
+				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
+				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
+				
+				showFloatingText(0, 0, formatBigInt(gain));
+				playeffec(3);
+				v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(50).withEndAction(new Runnable() {
+					@Override
+					public void run() {
+						v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(100).start();
+					}
+				}).start();
+			}
+		});
+		Button optionsBtn = (Button) findViewById(R.id.options_button);
+		optionsBtn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				isSwitching = true;
+				Intent i = new Intent(HomeActivity.this, OptionsActivity.class);
+				i.putExtra("SCORE", SAVEMEM.SCORE.toString());
+				i.putExtra("phones", SAVEMEM.phonesupg.toString());
+				i.putExtra("techs", SAVEMEM.Techzasters.toString());
+				i.putExtra("Mods", SAVEMEM.Mods.toString());
+				startActivity(i);
+				playeffec(2);
+			}
+		});
+		Button shopBtn = (Button) findViewById(R.id.shop_button);
+		shopBtn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				showUpgradePopup();
+				playeffec(2);
+			}
+		});
 	}
 	@Override
 	protected void onResume() {
@@ -242,7 +298,7 @@ public class HomeActivity extends Activity {
 		sendMusicAction("RESUME");
 		st.setSelected(true);
 		autoClickHandler.postDelayed(autoClickTask, 750);
-		autoClickHandler.postDelayed(saveTask, 5000);
+		saveHandler.postDelayed(saveTask, 5000);
 	}
 
 	@Override
@@ -508,6 +564,10 @@ public class HomeActivity extends Activity {
 					st.setSelected(true);
 					lds = cs;
 				}
+				String mem = SAVEMEM.MusicItems.get(SAVEMEM.NowPlaying);
+				memd = (TextView) findViewById(R.id.Memory);
+				totalyMemory = runtime.totalMemory();
+				memd.setText((totalyMemory/(1024*1024)) + " MB");
 				autoClickHandler.postDelayed(this, 750);
 			}
         }
@@ -634,19 +694,11 @@ public class HomeActivity extends Activity {
 		autoClickHandler.removeCallbacksAndMessages(null);
 		
 		sendMusicAction("DIE");
-		e1.stop();
-		e1.release();
-		e1 = null;
-		e2.stop();
-		e2.release();
-		e2 = null;
-		e3.stop();
-		e3.release();
-		e3 = null;
-		e4.stop();
-		e4.release();
-		e4 = null;
 		
+		if (Sounds != null) {
+			Sounds.release();
+			Sounds = null;
+		}
 		super.onDestroy();
 	}
 }
