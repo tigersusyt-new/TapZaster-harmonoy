@@ -3,15 +3,13 @@
 
 # --- CONFIGURATION ---
 SDK_ROOT = C:/android_sdk
-PLATFORM_JAR = $(SDK_ROOT)/platforms/android-21/android.jar
-BUILD_TOOLS = $(SDK_ROOT)/build-tools/21.1.2
+PLATFORM_JAR = $(SDK_ROOT)/platforms/android-7/android.jar
+BUILD_TOOLS = $(SDK_ROOT)/build-tools/19.1.0
 
-# Tools
+# Tools 
+# JAVAC used to be hardcoded to use the local path of the java 8 install i once had
 JAVAC = javac
-java7 = C:/Users/VukiYT2011/AppData/Local/Programs/Eclipse\ Adoptium/jdk-8.0.482.8-hotspot/bin/
 DX = $(BUILD_TOOLS)/dx.bat
-# File that makes it work on java7 (it just edits the java.exe)
-DXEVIL = $(BUILD_TOOLS)/dxjava7.bat
 AAPT = $(BUILD_TOOLS)/aapt.exe
 APKSIGNER = $(BUILD_TOOLS)/apksigner.bat
 
@@ -33,7 +31,6 @@ setup:
 	mkdir -p $(GEN_DIR) $(OBJ_DIR) $(BIN_DIR)
 
 clean:
-	clear
 	rm -rf $(GEN_DIR) $(OBJ_DIR) $(BIN_DIR)
 superclean:
 	rm -rf $(GEN_DIR) $(OBJ_DIR) $(BIN_DIR)
@@ -55,20 +52,22 @@ build_resnew:
 		-F $(BIN_DIR)/resources.apk
 
 compile_java:
-	/usr/bin/find src -name "*.java" > java_files.txt	
-	$(java7)javac -source 1.7 -target 1.7 -Xmaxerrs 1000 \
+	/usr/bin/find src -name "*.java" > java_files.txt
+	# replace with 1.8 if you are using an newer version of jdk	
+	$(JAVAC) -source 1.7 -target 1.7 -Xmaxerrs 1000 \
 		-bootclasspath $(PLATFORM_JAR) \
 		-d obj \
 		-cp $(CLASSPATH) \
 		gen/com/vukidev/tapzaster/R.java \
 		@java_files.txt \
 		-Xlint:-options
-#cmd.exe /c "$(DXEVIL) --dex --output=bin\\classes.dex obj\\ $(LIBS_DIR)\\*.jar"
+#cmd.exe /c "$(DX) --dex --output=bin\\classes.dex obj\\ $(LIBS_DIR)\\*.jar"
 #cp $(BIN_DIR)/resources.apk $(BIN_DIR)/app-unsigned.apk
 dex_and_package:
 	$(AAPT) package -f -M AndroidManifest.xml -S res -A assets -I $(PLATFORM_JAR) -F bin\app-unsigned.apk
-	$(DXEVIL) --dex --output=bin\\classes.dex obj\\
-	cd $(BIN_DIR) && jar -uf app-unsigned.apk classes.dex
+	# java -Xmx1024M -Xss1m -jar $(BUILD_TOOLS)/lib/dx.jar --dex --output=bin\\classes.dex obj\\
+	cmd.exe /c "$(DX) --dex --output=bin/classes.dex obj/"
+	jar -uf $(BIN_DIR)\\app-unsigned.apk $(BIN_DIR)\\classes.dex
 	
 sign:
 	# if u get an error here type "make generatekey"
@@ -76,6 +75,7 @@ sign:
 	cp "bin/app-unsigned.apk" "bin/app-signed.apk"
 	
 alignnew:
+	#where the aligning at bro :sob:
 	cp bin/app-signed.apk app.apk
 	#FINISHED
 

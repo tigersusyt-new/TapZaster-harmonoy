@@ -92,37 +92,7 @@ public class HomeActivity extends Activity {
 		else if (sfx == 3) Sounds.play(e3,1.0f, 1.0f,1,0,1.0f);
 		else if (sfx == 4) Sounds.play(e4,1.0f, 1.0f,1,0,1.0f);
 	}
-	private void showFloatingText(float x, float y, String displayValue) {
-		final TextView floatText = new TextView(this);
-		floatText.setText("+" + displayValue);
-		floatText.setTextColor(android.graphics.Color.YELLOW);
-		floatText.setTextSize(25);
-		floatText.setTypeface(null, android.graphics.Typeface.BOLD);
-
-		// Calculate the center of the Zaster
-		float centerX = zasterBtn.getLeft() + (zasterBtn.getWidth() / 2) - 50;
-		float centerY = zasterBtn.getTop() + (zasterBtn.getHeight() / 2) - 50;
-
-		// Add a little randomness so they don't overlap perfectly
-		floatText.setX(centerX + (float)(Math.random() * 100 - 50));
-		floatText.setY(centerY);
-
-		final ViewGroup root = (ViewGroup) findViewById(R.id.main_layout_id);
-		if (root != null) {
-			root.addView(floatText);
-			
-			floatText.animate()
-				.translationYBy(-300) // Float up
-				.alpha(0)             // Fade out
-				.setDuration(800)
-				.withEndAction(new Runnable() {
-					@Override
-					public void run() {
-						root.removeView(floatText);
-					}
-				}).start();
-		}
-	}
+	
 	@Override
 	public void onCreate(Bundle SavedInstanceState) {
 		super.onCreate(SavedInstanceState);
@@ -187,14 +157,8 @@ public class HomeActivity extends Activity {
 				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
 				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 				
-				showFloatingText(0, 0, formatBigInt(gain));
 				playeffec(3);
-				v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(50).withEndAction(new Runnable() {
-					@Override
-					public void run() {
-						v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(100).start();
-					}
-				}).start();
+				// animate
 			}
 		});
 		Button optionsBtn = (Button) findViewById(R.id.options_button);
@@ -259,14 +223,8 @@ public class HomeActivity extends Activity {
 				SAVEMEM.SCORE = SAVEMEM.SCORE.add(gain);
 				StatusText.setText(formatBigInt(SAVEMEM.SCORE));
 				
-				showFloatingText(0, 0, formatBigInt(gain));
 				playeffec(3);
-				v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(50).withEndAction(new Runnable() {
-					@Override
-					public void run() {
-						v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(100).start();
-					}
-				}).start();
+				// animate
 			}
 		});
 		Button optionsBtn = (Button) findViewById(R.id.options_button);
@@ -592,7 +550,7 @@ public class HomeActivity extends Activity {
 	private void applySkinToZaster() {
 		boolean skinApplied = false;
 		try {
-			if (SAVEMEM.SkinPath != null && !SAVEMEM.SkinPath.isEmpty()) {
+			if (SAVEMEM.SkinPath != null) {
 				File imgFile = new File(SAVEMEM.SkinPath);
 				
 				if (imgFile.exists()) {

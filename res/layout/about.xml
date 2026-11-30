@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
     android:orientation="vertical"
     android:padding="10dp">
 	<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-		android:layout_width="match_parent"
+		android:layout_width="fill_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fadeScrollbars="false">
 		<LinearLayout
-			android:layout_width="match_parent"
+			android:layout_width="fill_parent"
 			android:layout_height="wrap_content"
 			android:orientation="vertical">
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="About TapZaster"
 				android:textSize="28sp"
@@ -25,7 +25,7 @@
 				
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Main Dev"
 				android:textSize="18sp"
@@ -34,7 +34,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="VukiDev (YT @vukichannel)"
 				android:textSize="10sp"
@@ -43,7 +43,7 @@
 			
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Helped fixing bugs"
 				android:textSize="18sp"
@@ -52,7 +52,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="ParaMattKoopa Lolking (YT https://www.youtube.com/@ParaMattYT)"
 				android:textSize="10sp"
@@ -61,7 +61,7 @@
 				
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="a game for"
 				android:textSize="18sp"
@@ -70,7 +70,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Techzaster (YT @Techzaster)"
 				android:textSize="10sp"
@@ -79,7 +79,7 @@
 				
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Music Guys"
 				android:textSize="18sp"
@@ -88,7 +88,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="VukiDev (hi again) (YT @vukichannel)"
 				android:textSize="10sp"
@@ -96,7 +96,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Y0Y0lox (YT @Y0Y0lox-alt)"
 				android:textSize="10sp"
@@ -104,7 +104,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="ParaMattKoopa Lolking (YT https://www.youtube.com/@ParaMattYT)"
 				android:textSize="10sp"
@@ -113,7 +113,7 @@
 				
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Playtesters"
 				android:textSize="18sp"
@@ -122,7 +122,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Techzaster (YT @Techzaster)"
 				android:textSize="10sp"
@@ -130,7 +130,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Lilly (DISK @tigersusyt, neocities https://tigersusyt.neocities.org/)"
 				android:textSize="10sp"
@@ -138,7 +138,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Dice (YT https://www.youtube.com/channel/UCtIQwsKsx6E1G1F_EA18YnA)"
 				android:textSize="10sp"
@@ -146,7 +146,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="twrpguy (YT https://www.youtube.com/channel/UCGmbt4yk7q-C7BEkwEM8bIw)"
 				android:textSize="10sp"
@@ -154,7 +154,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="NurGamingYT (https://www.youtube.com/channel/UCLAQR5Ru4FfiSMWuPZBG_Sg)"
 				android:textSize="10sp"
@@ -162,7 +162,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="akivec (YT https://www.youtube.com/channel/UCT4eEWrrrT3FR08StvG9rag)"
 				android:textSize="10sp"
@@ -170,7 +170,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="binsifir0 (YT https://www.youtube.com/channel/UCnEJ-zplTylm41DLCAUcp7A)"
 				android:textSize="10sp"
@@ -178,7 +178,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="duyhaofun (DISCOR @duyhaofun.1)"
 				android:textSize="10sp"
@@ -186,7 +186,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="cat (DISCOR @lazy.ass.cat, YT https://www.youtube.com/@Cat12302)"
 				android:textSize="10sp"
@@ -194,7 +194,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="vocaloid.01 (YT https://www.youtube.com/channel/UCl132QSNZIFdlOxr4irBE3w)"
 				android:textSize="10sp"
@@ -202,7 +202,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Chungus_linus (YT https://www.youtube.com/channel/UC6aHyTsOdXshgTo5e63J9cw)"
 				android:textSize="10sp"
@@ -211,7 +211,7 @@
 			
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Special Thanks to"
 				android:textSize="18sp"
@@ -220,7 +220,7 @@
 				android:textStyle="bold" />
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Techzaster Discord Community"
 				android:textSize="10sp"
@@ -228,7 +228,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="My Friends"
 				android:textSize="10sp"
@@ -236,7 +236,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="sonic.exe (no reason)"
 				android:textSize="10sp"
@@ -244,7 +244,7 @@
 				android:padding="8dp"/>
 			<TextView
 				android:id="@+id/options_title"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="and you for playing my game ;3"
 				android:textSize="10sp"
@@ -253,7 +253,7 @@
 			
 			<Button
 				android:id="@+id/btn_back1"
-				android:layout_width="match_parent"
+				android:layout_width="fill_parent"
 				android:layout_height="wrap_content"
 				android:text="Close"
 				android:layout_marginTop="10dp" />

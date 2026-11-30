@@ -33,7 +33,7 @@ public class MusicActivity extends Activity {
         setContentView(R.layout.activity_music);
 		android.content.SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
 		
-		Set<String> set = prefs.getStringSet("ZasterSet", new HashSet<String>());
+		//Set<String> set = prefs.getStringSet("ZasterSet", new HashSet<String>());
 			
 		ListView listView = (ListView) findViewById(R.id.Music_List);
 
@@ -97,7 +97,7 @@ public class MusicActivity extends Activity {
 		SharedPreferences prefs = getSharedPreferences("ZasterPrefs", MODE_PRIVATE);
 		SharedPreferences.Editor editor = prefs.edit();
 		editor.putInt("MuteMusic", SAVEMEM.MuteMjusic);
-		editor.apply();
+		editor.commit();
 
 		Intent serviceIntent = new Intent(this, MusicService.class);
 		if (SAVEMEM.MuteMjusic == 1) {
