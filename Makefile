@@ -3,12 +3,13 @@
 
 # --- CONFIGURATION ---
 SDK_ROOT = C:/android_sdk
-PLATFORM_JAR = $(SDK_ROOT)/platforms/android-7/android.jar
-BUILD_TOOLS = $(SDK_ROOT)/build-tools/19.1.0
+PLATFORM_JAR = $(SDK_ROOT)/platforms/android-21/android.jar
+BUILD_TOOLS = $(SDK_ROOT)/build-tools/21.1.2
 
 # Tools 
 # JAVAC used to be hardcoded to use the local path of the java 8 install i once had
-JAVAC = javac
+JAVAPATH = C:/Users/vukiYT2011/AppData/Local/Programs/Eclipse Adoptium/jdk-8.0.482.8-hotspot/bin
+JAVAC = "$(JAVAPATH)/javac"
 DX = $(BUILD_TOOLS)/dx.bat
 AAPT = $(BUILD_TOOLS)/aapt.exe
 APKSIGNER = $(BUILD_TOOLS)/apksigner.bat
@@ -41,8 +42,7 @@ build_res:
 		-M AndroidManifest.xml \
 		-S res \
 		-I $(PLATFORM_JAR) \
-		-F $(BIN_DIR)/resources.apk
-		
+		-F $(BIN_DIR)/resources.apk		
 build_resnew:
 	$(AAPT) package -f -m \
 		-J $(GEN_DIR) \
@@ -65,18 +65,16 @@ compile_java:
 #cp $(BIN_DIR)/resources.apk $(BIN_DIR)/app-unsigned.apk
 dex_and_package:
 	$(AAPT) package -f -M AndroidManifest.xml -S res -A assets -I $(PLATFORM_JAR) -F bin\app-unsigned.apk
-	# java -Xmx1024M -Xss1m -jar $(BUILD_TOOLS)/lib/dx.jar --dex --output=bin\\classes.dex obj\\
-	cmd.exe /c "$(DX) --dex --output=bin/classes.dex obj/"
-	jar -uf $(BIN_DIR)\\app-unsigned.apk $(BIN_DIR)\\classes.dex
+	"$(JAVAPATH)/java" -Xmx1024M -Xss1m -jar $(BUILD_TOOLS)/lib/dx.jar --dex --output=$(BIN_DIR)/classes.dex $(OBJ_DIR)
+	"$(JAVAPATH)/jar" -uf $(BIN_DIR)/app-unsigned.apk -C $(BIN_DIR) classes.dex
 	
 sign:
 	# if u get an error here type "make generatekey"
-	jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore k.keystore -storepass android -keypass android $(BIN_DIR)/app-unsigned.apk nameofalias
+	"$(JAVAPATH)/jarsigner" -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore k.keystore -storepass android -keypass android $(BIN_DIR)/app-unsigned.apk nameofalias
 	cp "bin/app-unsigned.apk" "bin/app-signed.apk"
 	
 alignnew:
-	#where the aligning at bro :sob:
-	cp bin/app-signed.apk app.apk
+	$(BUILD_TOOLS)/zipalign.exe -f 4 bin/app-signed.apk app.apk	
 	#FINISHED
 
 generatekey:
