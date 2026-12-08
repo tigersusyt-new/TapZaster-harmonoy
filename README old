@@ -1,0 +1,18 @@
+# Tapzaster
+a fangame writen for every android version (android 1.0 to 17)
+
+## Compiling
+
+- (Java8 JDK)[https://adoptium.net/temurin/releases/?version=8]
+- msys2
+- Android SDK (buildtools=19.1.0, android-7)
+
+1. Setting up Msys2
+you will only need ``make`` from msys2
+```pacman -S make```
+
+2. then just run make lmaooooo
+first run ```make generatekey``` then run ```make``` normally
+modify the Makefile if nessesery
+
+3. hope 
