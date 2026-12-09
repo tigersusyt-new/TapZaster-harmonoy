@@ -10,3 +10,15 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
+**/.preview
+
+/entry/src/ohosTest
+/entry/src/test
+/entry/src/mock
+
+*.hap
+*.app
+*.p12
+*.cer
+*.p7b
+*.csr
