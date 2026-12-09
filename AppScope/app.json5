@@ -1,0 +1,11 @@
+{
+  "app": {
+    "bundleName": "com.vukidev.tigersusyt.tapzaster",
+    "vendor": "example",
+    "versionCode": 43,
+    "versionName": "1.0.6.1",
+    "buildVersion": "1",
+    "icon": "$media:layered_image",
+    "label": "$string:app_name"
+  }
+}

@@ -1,1 +1,3 @@
-Work in progress on an offline copy, will update later
+# TapZaster for HarmonyOS NEXT
+
+- TODO - Add build instructions
